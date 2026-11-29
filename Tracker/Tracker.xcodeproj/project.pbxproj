@@ -19,6 +19,10 @@
 		5778346E30AC9EB60074636A /* TrackerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5778346D30AC9EAF0074636A /* TrackerStore.swift */; };
 		5778347030AC9EC00074636A /* TrackerRecordStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5778346F30AC9EBA0074636A /* TrackerRecordStore.swift */; };
 		5778347230AC9EC90074636A /* TrackerCategoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5778347130AC9EC50074636A /* TrackerCategoryStore.swift */; };
+		577FF8DF30BC4F8C0071D256 /* OnboardingVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF8DE30BC4F830071D256 /* OnboardingVC.swift */; };
+		577FF8E130BC5A780071D256 /* FirstVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF8E030BC5A710071D256 /* FirstVC.swift */; };
+		577FF8E330BC5A7F0071D256 /* SecondVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF8E230BC5A7D0071D256 /* SecondVC.swift */; };
+		577FF8E530BC661E0071D256 /* UserDefaultsKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF8E430BC66190071D256 /* UserDefaultsKey.swift */; };
 		57945F5A30A4CC260071F891 /* ColorPickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57945F5930A4CC220071F891 /* ColorPickerCell.swift */; };
 		57945F5C30A4CC310071F891 /* EmojiPickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57945F5B30A4CC290071F891 /* EmojiPickerCell.swift */; };
 		57945F8C30A8A2950071F891 /* SupplementaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57945F8B30A8A27E0071F891 /* SupplementaryView.swift */; };
@@ -73,6 +77,10 @@
 		5778346D30AC9EAF0074636A /* TrackerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerStore.swift; sourceTree = "<group>"; };
 		5778346F30AC9EBA0074636A /* TrackerRecordStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerRecordStore.swift; sourceTree = "<group>"; };
 		5778347130AC9EC50074636A /* TrackerCategoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerCategoryStore.swift; sourceTree = "<group>"; };
+		577FF8DE30BC4F830071D256 /* OnboardingVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingVC.swift; sourceTree = "<group>"; };
+		577FF8E030BC5A710071D256 /* FirstVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstVC.swift; sourceTree = "<group>"; };
+		577FF8E230BC5A7D0071D256 /* SecondVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondVC.swift; sourceTree = "<group>"; };
+		577FF8E430BC66190071D256 /* UserDefaultsKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsKey.swift; sourceTree = "<group>"; };
 		57945F5930A4CC220071F891 /* ColorPickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPickerCell.swift; sourceTree = "<group>"; };
 		57945F5B30A4CC290071F891 /* EmojiPickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiPickerCell.swift; sourceTree = "<group>"; };
 		57945F8B30A8A27E0071F891 /* SupplementaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplementaryView.swift; sourceTree = "<group>"; };
@@ -170,6 +178,7 @@
 		575CB87E308FAC5900A0F024 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
+				577FF8DD30BC4F780071D256 /* Onboarding */,
 				575CB87F308FAC6300A0F024 /* TabBar */,
 				575CB88C308FB07A00A0F024 /* Trackers */,
 				575CB88D308FB08800A0F024 /* Statistic */,
@@ -211,6 +220,16 @@
 				5778346F30AC9EBA0074636A /* TrackerRecordStore.swift */,
 			);
 			path = Stores;
+			sourceTree = "<group>";
+		};
+		577FF8DD30BC4F780071D256 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				577FF8DE30BC4F830071D256 /* OnboardingVC.swift */,
+				577FF8E030BC5A710071D256 /* FirstVC.swift */,
+				577FF8E230BC5A7D0071D256 /* SecondVC.swift */,
+			);
+			path = Onboarding;
 			sourceTree = "<group>";
 		};
 		57945F5830A4CC150071F891 /* CollectionViewCells */ = {
@@ -263,6 +282,7 @@
 		57CE4A423097668600B96C4C /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				577FF8E430BC66190071D256 /* UserDefaultsKey.swift */,
 				57447E1630B37D8B0016E452 /* UIColorTransformer.swift */,
 				57945FD330AA12200071F891 /* ScheduleTransformer.swift */,
 				57CE4A69309B269F00B96C4C /* DateFormatter.swift */,
@@ -444,8 +464,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				577FF8DF30BC4F8C0071D256 /* OnboardingVC.swift in Sources */,
 				57CE4A6A309B26A200B96C4C /* DateFormatter.swift in Sources */,
 				575CB87A308F9F8A00A0F024 /* AppDelegate.swift in Sources */,
+				577FF8E330BC5A7F0071D256 /* SecondVC.swift in Sources */,
 				57CE4A8D309B4E8200B96C4C /* TrackerCell.swift in Sources */,
 				575CB87B308F9F8A00A0F024 /* SceneDelegate.swift in Sources */,
 				57CE4A8F309C4D9600B96C4C /* TrackerCellHeader.swift in Sources */,
@@ -456,7 +478,9 @@
 				575CB87C308F9F8A00A0F024 /* TrackerCoreData.xcdatamodeld in Sources */,
 				57CE4A4A309781C000B96C4C /* TextFieldCell.swift in Sources */,
 				57CE4A463097693700B96C4C /* CreatedNewTrackerVC.swift in Sources */,
+				577FF8E130BC5A780071D256 /* FirstVC.swift in Sources */,
 				57CE4A93309D9DEC00B96C4C /* SchedulePickerCell.swift in Sources */,
+				577FF8E530BC661E0071D256 /* UserDefaultsKey.swift in Sources */,
 				57945F5C30A4CC310071F891 /* EmojiPickerCell.swift in Sources */,
 				575CB88F308FB09F00A0F024 /* StatisticVC.swift in Sources */,
 				57945F8C30A8A2950071F891 /* SupplementaryView.swift in Sources */,
