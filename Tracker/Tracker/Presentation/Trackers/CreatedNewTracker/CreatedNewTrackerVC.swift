@@ -4,7 +4,11 @@ final class CreatedNewTrackerVC: UIViewController {
     
     //MARK: - Layout Properties
     
-    private let mainTitleText = "Новая привычка"
+    private var mainTitleText: String { editingTracker == nil ? "Новая привычка" : "Редактирование привычки" }
+    
+    private let completedDaysLabel = UILabel()
+    private let completedDaysFont = UIFont.systemFont(ofSize: 32, weight: .bold)
+    private let completedDaysTextColor = UIColor(resource: .blackDay)
     
     private let textFieldTableView = UITableView(frame: .zero, style: .plain)
     
@@ -36,6 +40,7 @@ final class CreatedNewTrackerVC: UIViewController {
     private let borderWidth = 1.0
     
     private let createButton = UIButton()
+    private var createButtonText: String { editingTracker == nil ? "Создать" : "Сохранить" }
     private let createButtonTextColor = UIColor(resource: .whiteDay)
     private let createButtonActiveColor = UIColor(resource: .blackDay)
     private let createButtonDisabledColor = UIColor(resource: .ypGray)
@@ -59,8 +64,36 @@ final class CreatedNewTrackerVC: UIViewController {
     private let emojis = ["🙂", "😻", "🌺", "🐶", "❤️", "😱", "😇", "😡", "🥶", "🤔", "🙌", "🍔", "🥦", "🏓", "🥇", "🎸", "🏝", "😪"]
     
     var onTrackerCreated: ((TrackerCategory) -> Void)?
+    var onTrackerUpdated: ((Tracker) -> Void)?
+
+    var pickedCategory: TrackerCategory?
+    private var editingTracker: Tracker?
     
-    private var pickedCategory: TrackerCategory?
+    private let completedDays: Int
+    
+    //MARK: - Init
+    
+    convenience init() {
+        self.init(editingTracker: nil, categoryTitle: nil, completedDays: 0)
+    }
+
+    init(editingTracker: Tracker?, categoryTitle: String?, completedDays: Int) {
+        self.completedDays = completedDays
+        self.editingTracker = editingTracker
+        self.pickedCategory = categoryTitle.map { TrackerCategory(category: $0, trackers: []) }
+
+        if let editingTracker {
+            pickedEmoji = editingTracker.emoji
+            pickedColor = editingTracker.color
+            pickedSchedule = editingTracker.schedule
+        }
+
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        nil
+    }
     
     //MARK: - Lifecycle
     
@@ -98,20 +131,28 @@ final class CreatedNewTrackerVC: UIViewController {
     
     private func createTracker() {
         let name = currentTrackerName()
-        
-        let pickedCategory = pickedCategory?.category
-        
         guard let pickedCategory else { return }
-        
-        let tracker = Tracker(id: UUID(),
-                              name: name,
-                              color: pickedColor ?? .colorSelection1,
-                              emoji: pickedEmoji ?? "🐱",
-                              schedule: pickedSchedule)
-        
-        let category = TrackerCategory(category: pickedCategory, trackers: [tracker])
-        
-        onTrackerCreated?(category)
+
+        if let editingTracker {
+            let updated = Tracker(id: editingTracker.id,
+                                  name: name,
+                                  color: pickedColor ?? editingTracker.color,
+                                  emoji: pickedEmoji ?? editingTracker.emoji,
+                                  schedule: pickedSchedule,
+                                  isPinned: editingTracker.isPinned)
+
+            onTrackerUpdated?(updated)
+        } else {
+            let tracker = Tracker(id: UUID(),
+                                  name: name,
+                                  color: pickedColor ?? .colorSelection1,
+                                  emoji: pickedEmoji ?? "🐱",
+                                  schedule: pickedSchedule,
+                                  isPinned: false)
+
+            onTrackerCreated?(TrackerCategory(category: pickedCategory.category, trackers: [tracker]))
+        }
+
         dismiss(animated: true)
     }
 }
@@ -136,6 +177,7 @@ extension CreatedNewTrackerVC: UITableViewDataSource {
             guard let textFieldCell = cell as? TextFieldCell else { return UITableViewCell() }
             
             textFieldCell.delegate = self
+            textFieldCell.textField.text = editingTracker?.name
             
             return textFieldCell
         } else if tableView == settingsTableView {
@@ -405,6 +447,9 @@ extension CreatedNewTrackerVC {
         view.backgroundColor = backgroundColor
         
         configMainTitle()
+        if completedDays != 0 {
+            configCompletedDaysLabel()
+        }
         configTextFieldTableView()
         configSettingsTableView()
         configStackView()
@@ -425,12 +470,21 @@ extension CreatedNewTrackerVC {
         
         view.addSubview(textFieldTableView)
         
-        NSLayoutConstraint.activate([
-            textFieldTableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24),
-            textFieldTableView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
-            textFieldTableView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
-            textFieldTableView.heightAnchor.constraint(equalToConstant: tableViewCellHeight)
-        ])
+        if completedDays == 0 {
+            NSLayoutConstraint.activate([
+                textFieldTableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24),
+                textFieldTableView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+                textFieldTableView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+                textFieldTableView.heightAnchor.constraint(equalToConstant: tableViewCellHeight)
+            ])
+        } else {
+            NSLayoutConstraint.activate([
+                textFieldTableView.topAnchor.constraint(equalTo: completedDaysLabel.bottomAnchor, constant: 40),
+                textFieldTableView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+                textFieldTableView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16),
+                textFieldTableView.heightAnchor.constraint(equalToConstant: tableViewCellHeight)
+            ])
+        }
         
         textFieldTableView.register(TextFieldCell.self, forCellReuseIdentifier: TextFieldCell.reuseIdentifier)
         textFieldTableView.delegate = self
@@ -500,7 +554,7 @@ extension CreatedNewTrackerVC {
     }
     
     private func configCreateButton() {
-        createButton.setTitle("Создать", for: .normal)
+        createButton.setTitle(createButtonText, for: .normal)
         createButton.setTitleColor(createButtonTextColor, for: .normal)
         createButton.backgroundColor = createButtonDisabledColor
         createButton.isEnabled = false
@@ -536,5 +590,19 @@ extension CreatedNewTrackerVC {
 
         collectionView.delegate = self
         collectionView.dataSource = self
+    }
+    
+    private func configCompletedDaysLabel() {
+        completedDaysLabel.text = completedDays.daysPluralized
+        completedDaysLabel.font = completedDaysFont
+        completedDaysLabel.textColor = completedDaysTextColor
+        completedDaysLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        view.addSubview(completedDaysLabel)
+
+        NSLayoutConstraint.activate([
+            completedDaysLabel.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
+            completedDaysLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24)
+        ])
     }
 }

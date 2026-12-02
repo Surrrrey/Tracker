@@ -33,6 +33,10 @@ final class TrackerCategoryStore: NSObject {
         super.init()
     }
     
+    func refresh() {
+        refreshCache()
+    }
+    
     func performFetch() throws {
         try fetchedResultsController.performFetch()
         refreshCache()
@@ -134,6 +138,42 @@ final class TrackerCategoryStore: NSObject {
             .compactMap { $0 as? TrackerCD }
             .compactMap { $0.makeTracker() }
         return TrackerCategory(category: title, trackers: trackers)
+    }
+    
+    func moveTracker(id: UUID, toCategoryTitle title: String) throws {
+        let trackerRequest = TrackerCD.fetchRequest()
+        trackerRequest.predicate = NSPredicate(format: "id == %@", id as CVarArg)
+        trackerRequest.fetchLimit = 1
+        guard let tracker = try context.fetch(trackerRequest).first else { return }
+
+        for category in try context.fetch(TrackerCategoryCD.fetchRequest()) {
+            guard let current = category.trackers as? Set<TrackerCD>,
+                  current.contains(tracker) else { continue }
+
+            if category.category == title { return }
+
+            var updated = current
+            updated.remove(tracker)
+            category.trackers = NSSet(set: updated)
+        }
+
+        let request = TrackerCategoryCD.fetchRequest()
+        request.predicate = NSPredicate(format: "category == %@", title)
+        request.fetchLimit = 1
+
+        let target: TrackerCategoryCD
+        if let existing = try context.fetch(request).first {
+            target = existing
+        } else {
+            target = TrackerCategoryCD(context: context)
+            target.category = title
+        }
+
+        var targetTrackers = (target.trackers as? Set<TrackerCD>) ?? []
+        targetTrackers.insert(tracker)
+        target.trackers = NSSet(set: targetTrackers)
+
+        try context.save()
     }
 }
 

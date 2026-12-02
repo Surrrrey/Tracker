@@ -46,6 +46,26 @@ final class TrackerStore: NSObject {
         try context.save()
     }
     
+    func updateTracker(_ tracker: Tracker) throws {
+        let request = TrackerCD.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", tracker.id as CVarArg)
+        request.fetchLimit = 1
+
+        guard let entity = try context.fetch(request).first else { return }
+        
+        let scheduleData = ScheduleTransformer().transformedValue(tracker.schedule) as? NSData
+        guard let scheduleData else {
+            print("Decode error: cannot transform schedule from tracker")
+            throw TrackerStoreError.scheduleTransformError }
+        entity.name = tracker.name
+        entity.color = tracker.color
+        entity.emoji = tracker.emoji
+        entity.schedule = scheduleData
+        entity.isPinned = tracker.isPinned
+
+        try context.save()
+    }
+    
     func updateExistingTracker(_ trackerCD: TrackerCD, with tracker: Tracker) throws {
         let scheduleData = ScheduleTransformer().transformedValue(tracker.schedule) as? NSData
         guard let scheduleData else {
@@ -56,6 +76,18 @@ final class TrackerStore: NSObject {
         trackerCD.color = tracker.color
         trackerCD.emoji = tracker.emoji
         trackerCD.schedule = scheduleData
+        trackerCD.isPinned = tracker.isPinned
+    }
+    
+    func deleteTracker(_ tracker: Tracker) throws {
+        let request = TrackerCD.fetchRequest()
+        request.predicate = NSPredicate(format: "id == %@", tracker.id as CVarArg)
+        request.fetchLimit = 1
+
+        guard let entity = try context.fetch(request).first else { return }
+
+        context.delete(entity)
+        try context.save()
     }
     
     private func refreshCache() {
@@ -96,7 +128,9 @@ extension TrackerCD {
         } else {
             schedule = .weekly(days: set)
         }
-
-        return Tracker(id: id, name: name, color: color, emoji: emoji, schedule: schedule)
+        
+        let isPinned = isPinned
+        
+        return Tracker(id: id, name: name, color: color, emoji: emoji, schedule: schedule, isPinned: isPinned)
     }
 }

@@ -171,8 +171,8 @@ extension CategoryViewController {
         navigationItem.title = titleText
         view.backgroundColor = background
         
-        configButton()
         configTableView()
+        configButton()
     }
     
     

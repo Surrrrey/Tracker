@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5737630030C084C000860201 /* Pluralized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573762FF30C084B700860201 /* Pluralized.swift */; };
 		57447E1730B37D960016E452 /* UIColorTransformer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57447E1630B37D8B0016E452 /* UIColorTransformer.swift */; };
 		575CB876308F9F8A00A0F024 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 575CB86B308F9F8A00A0F024 /* Assets.xcassets */; };
 		575CB878308F9F8A00A0F024 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 575CB86E308F9F8A00A0F024 /* LaunchScreen.storyboard */; };
@@ -65,6 +66,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		573762FF30C084B700860201 /* Pluralized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pluralized.swift; sourceTree = "<group>"; };
 		57447E1630B37D8B0016E452 /* UIColorTransformer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIColorTransformer.swift; sourceTree = "<group>"; };
 		575CB81A308E5FF200A0F024 /* Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		575CB833308E5FF400A0F024 /* TrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -310,6 +312,7 @@
 		57CE4A423097668600B96C4C /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				573762FF30C084B700860201 /* Pluralized.swift */,
 				577FF8E430BC66190071D256 /* UserDefaultsKey.swift */,
 				57447E1630B37D8B0016E452 /* UIColorTransformer.swift */,
 				57945FD330AA12200071F891 /* ScheduleTransformer.swift */,
@@ -512,6 +515,7 @@
 				57CE4A93309D9DEC00B96C4C /* SchedulePickerCell.swift in Sources */,
 				577FF8E530BC661E0071D256 /* UserDefaultsKey.swift in Sources */,
 				57945F5C30A4CC310071F891 /* EmojiPickerCell.swift in Sources */,
+				5737630030C084C000860201 /* Pluralized.swift in Sources */,
 				575CB88F308FB09F00A0F024 /* StatisticVC.swift in Sources */,
 				57945F8C30A8A2950071F891 /* SupplementaryView.swift in Sources */,
 				57CE4A443097669100B96C4C /* ViewControllerSwitcher.swift in Sources */,

@@ -36,10 +36,12 @@ final class TrackersViewController: UIViewController {
     
     private var emptyTrackersImageView = UIImageView()
     private let emptyTrackersImage = UIImage(resource: .dizzy)
+    private let emptyTrackersSearchImage = UIImage(resource: .emptyTrackerSearch)
     private let emptyImageSize = CGSize(width: 80, height: 80)
     
     private let emptyTrackersLabel = UILabel()
     private let emptyTrackersLabelText = "Что будем отслеживать?"
+    private let emptyTrackersSearchText = "Ничего не найдено"
     private let emptyTrackersLabelFont = UIFont.systemFont(ofSize: 12, weight: .medium)
     private let emptyTrackersLabelTextColor = UIColor(resource: .blackDay)
     
@@ -56,16 +58,35 @@ final class TrackersViewController: UIViewController {
         }
     }
     
+    private var searchText: String = "" {
+        didSet {
+            reloadContent()
+        }
+    }
+    
     private var sections: [(categoryTitle: String, trackers: [Tracker])] {
-        categories.compactMap { category in
-            let trackers = category.trackers.filter { $0.isScheduled(on: currentDay) }
-            
+        var result: [(categoryTitle: String, trackers: [Tracker])] = []
+
+        let pinned = categories
+            .flatMap { $0.trackers }
+            .filter { $0.isPinned && $0.isScheduled(on: currentDay) && matchesSearch($0) }
+
+        if !pinned.isEmpty {
+            result.append((categoryTitle: "Закреплённые", trackers: pinned))
+        }
+
+        result += categories.compactMap { category in
+            let trackers = category.trackers
+                .filter { !$0.isPinned && $0.isScheduled(on: currentDay) && matchesSearch($0) }
+
             return trackers.isEmpty
             ? nil
             : (categoryTitle: category.category, trackers: trackers)
         }
+
+        return result
     }
-    
+
     private var visibleTrackers: [Tracker] {
         categories
             .flatMap { $0.trackers }
@@ -83,7 +104,9 @@ final class TrackersViewController: UIViewController {
         
         configViews()
         
-        trackerStore.onTrackersChanged = { [weak self] in self?.reloadContent()}
+        trackerStore.onTrackersChanged = { [weak self] in
+            self?.categoryStore.refresh()
+            self?.reloadContent()}
         categoryStore.onCategoriesChanged = { [weak self] in self?.reloadContent()}
         recordStore.onRecordsChanged = { [weak self] in self?.reloadContent()}
         
@@ -130,6 +153,19 @@ final class TrackersViewController: UIViewController {
         
         if isEmpty {
             trackersCollectionView.isHidden = true
+            
+            let noTrackersAtAll = categories.flatMap { $0.trackers }
+                .filter { $0.isScheduled(on: currentDay) }
+                .isEmpty
+            
+            emptyTrackersLabel.text = noTrackersAtAll
+            ? emptyTrackersLabelText
+            : emptyTrackersSearchText
+            
+            emptyTrackersImageView.image = noTrackersAtAll
+            ? convertToBlack(image: emptyTrackersImage)
+            : convertToBlack(image: emptyTrackersSearchImage)
+            
             if emptyTrackersImageView.superview == nil {
                 configEmptyImage()
                 configEmptyLabel()
@@ -174,6 +210,72 @@ final class TrackersViewController: UIViewController {
     
     @objc private func datePickerValueChanged(_ sender: UIDatePicker) {
         currentDay = Calendar.current.startOfDay(for: sender.date)
+    }
+    
+    @objc private func searchTextChanged() {
+        searchText = searchField.text ?? ""
+    }
+    
+    private func togglePin(for tracker: Tracker) {
+        do {
+            try trackerStore.updateTracker(tracker.withIsPinned(!tracker.isPinned))
+        } catch {
+            print("Pin toggle failed:", error)
+        }
+    }
+    
+    private func confirmDelete(tracker: Tracker) {
+        let alert = UIAlertController(title: "Уверены что хотите удалить трекер?",
+                                      message: nil,
+                                      preferredStyle: .actionSheet)
+
+        alert.addAction(UIAlertAction(title: "Удалить", style: .destructive) { [weak self] _ in
+            self?.deleteTracker(tracker)
+        })
+        alert.addAction(UIAlertAction(title: "Отменить", style: .cancel))
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
+            self?.present(alert, animated: true)
+        }
+    }
+
+    private func deleteTracker(_ tracker: Tracker) {
+        try? trackerStore.deleteTracker(tracker)
+    }
+    
+    private func presentEditTracker(for tracker: Tracker) {
+        let categoryTitle = categories.first { $0.trackers.contains { $0.id == tracker.id } }?.category
+        
+        let completedDays = Set(
+            completedTrackers
+                .filter { $0.trackerId == tracker.id }
+                .map { Calendar.current.startOfDay(for: $0.date) }
+        ).count
+
+        let editVC = CreatedNewTrackerVC(editingTracker: tracker, categoryTitle: categoryTitle, completedDays: completedDays)
+
+        editVC.onTrackerUpdated = { [weak self] updated in
+            guard let self else { return }
+
+            do {
+                try self.trackerStore.updateTracker(updated)
+
+                if let newTitle = editVC.pickedCategory?.category,
+                   let oldTitle = categoryTitle,
+                   oldTitle != newTitle {
+                    try self.categoryStore.moveTracker(id: updated.id, toCategoryTitle: newTitle)
+                }
+            } catch {
+                print("Update failed:", error)
+            }
+        }
+
+        ViewControllerSwitcher.shared.presentNavigationController(from: self, editVC)
+    }
+    
+    private func matchesSearch(_ tracker: Tracker) -> Bool {
+        guard !searchText.isEmpty else { return true }
+        return tracker.name.localizedCaseInsensitiveContains(searchText)
     }
 }
 
@@ -257,8 +359,31 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
         CGSize(width: collectionView.frame.width, height: collectionViewHeaderHeight)
     }
-}
+    
+    func collectionView(_ collectionView: UICollectionView,
+                        contextMenuConfigurationForItemAt indexPath: IndexPath,
+                        point: CGPoint) -> UIContextMenuConfiguration? {
 
+        let tracker = sections[indexPath.section].trackers[indexPath.item]
+
+        return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
+            let edit = UIAction(title: "Редактировать") { [weak self] _ in
+                self?.presentEditTracker(for: tracker)
+            }
+
+            let pin = UIAction(title: tracker.isPinned ? "Открепить" : "Закрепить") { [weak self] _ in
+                self?.togglePin(for: tracker)
+            }
+
+            let delete = UIAction(title: "Удалить",
+                                  attributes: .destructive) { [weak self] _ in
+                self?.confirmDelete(tracker: tracker)
+            }
+
+            return UIMenu(title: "", children: [pin, edit, delete])
+        })
+    }
+}
 
 //MARK: - Layout
 
@@ -333,6 +458,9 @@ extension TrackersViewController {
         searchField.leftView?.tintColor = .ypGray
         searchField.tintColor = .ypGray
         searchField.backgroundColor = searchFieldBackgroundColor
+        
+        searchField.addTarget(self, action: #selector(searchTextChanged), for: .editingChanged)
+        
         searchField.translatesAutoresizingMaskIntoConstraints = false
         
         view.addSubview(searchField)
@@ -382,7 +510,6 @@ extension TrackersViewController {
     }
     
     private func configEmptyImage() {
-        emptyTrackersImageView.image = convertToBlack(image: emptyTrackersImage)
         emptyTrackersImageView.translatesAutoresizingMaskIntoConstraints = false
         
         view.addSubview(emptyTrackersImageView)
@@ -396,7 +523,6 @@ extension TrackersViewController {
     }
     
     private func configEmptyLabel() {
-        emptyTrackersLabel.text = emptyTrackersLabelText
         emptyTrackersLabel.font = emptyTrackersLabelFont
         emptyTrackersLabel.textColor = emptyTrackersLabelTextColor
         emptyTrackersLabel.translatesAutoresizingMaskIntoConstraints = false
