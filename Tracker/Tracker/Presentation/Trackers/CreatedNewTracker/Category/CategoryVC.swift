@@ -32,7 +32,7 @@ final class CategoryViewController: UIViewController {
     init(preselectedTitle: String?) {
         self.preselectedTitle = preselectedTitle
         self.viewModel = CategoryViewModel(store: TrackerCategoryStore())
-
+        
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -44,7 +44,7 @@ final class CategoryViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         configView()
         bindViewModel()
         
@@ -56,12 +56,10 @@ final class CategoryViewController: UIViewController {
     
     private func bindViewModel() {
         viewModel.onCategoriesUpdated = { [weak self] in
-            DispatchQueue.main.async {
-                guard let self else { return }
-                self.categoriesTableView.reloadData()
-                self.tableHeightConstraint?.constant =
-                self.tableViewCellHeight * Double(self.viewModel.categoriesCount())
-            }
+            guard let self else { return }
+            self.categoriesTableView.reloadData()
+            self.tableHeightConstraint?.constant =
+            self.tableViewCellHeight * Double(self.viewModel.categoriesCount())
         }
         
         viewModel.onCategorySelected = { [weak self] category in
@@ -71,6 +69,21 @@ final class CategoryViewController: UIViewController {
         
         viewModel.onCategoryCreated = { [weak self] in
             self?.dismiss(animated: true)
+        }
+        
+        viewModel.onEditCategory = { [weak self] title in
+            guard let self else { return }
+            
+            let editViewModel = CategoryViewModel(store: TrackerCategoryStore())
+            editViewModel.startEditing(categoryTitle: title)
+            
+            let editVC = NewCategoryViewController(
+                viewModel: editViewModel,
+                screenTitle: "Редактирование категории",
+                initialCategoryTitle: title
+            )
+            
+            ViewControllerSwitcher.shared.presentNavigationController(from: self, editVC)
         }
     }
     
@@ -111,10 +124,43 @@ extension CategoryViewController: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         let isLastRow = indexPath.row == viewModel.categoriesCount() - 1
-
+        
         cell.separatorInset = isLastRow
-            ? UIEdgeInsets(top: 0, left: 0, bottom: 0, right: .greatestFiniteMagnitude)
-            : .zero
+        ? UIEdgeInsets(top: 0, left: 0, bottom: 0, right: .greatestFiniteMagnitude)
+        : .zero
+    }
+    
+    func tableView(_ tableView: UITableView,
+                   contextMenuConfigurationForRowAt indexPath: IndexPath,
+                   point: CGPoint) -> UIContextMenuConfiguration? {
+        return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
+            let edit = UIAction(title: "Редактировать") { [weak self] _ in
+                self?.viewModel.requestEditCategory(at: indexPath.row)
+            }
+            
+            let showAlert = UIAction(title: "Удалить",
+                                     attributes: .destructive) { [weak self] _ in
+                self?.confirmDeleteCategory(at: indexPath.row)
+            }
+            
+            return UIMenu(title: "", children: [edit, showAlert])
+        })
+    }
+    
+    private func confirmDeleteCategory(at row: Int) {
+        let deleteAlert = UIAlertController(title: "Эта категория точно не нужна?", message: nil, preferredStyle: .actionSheet)
+        
+        let deleteAction = UIAlertAction(title: "Удалить", style: .destructive) { [weak self] _ in
+            self?.viewModel.deleteCategory(at: row)
+        }
+        
+        let cancelAction = UIAlertAction(title: "Отменить", style: .cancel)
+        deleteAlert.addAction(deleteAction)
+        deleteAlert.addAction(cancelAction)
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
+            self?.present(deleteAlert, animated: true)
+        }
     }
 }
 
@@ -142,7 +188,7 @@ extension CategoryViewController {
         
         tableHeightConstraint = categoriesTableView.heightAnchor.constraint(equalToConstant: 0)
         tableHeightConstraint?.isActive = true
-
+        
         NSLayoutConstraint.activate([
             categoriesTableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 24),
             categoriesTableView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),

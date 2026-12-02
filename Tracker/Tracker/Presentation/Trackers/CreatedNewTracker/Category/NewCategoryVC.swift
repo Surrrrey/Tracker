@@ -5,7 +5,7 @@ final class NewCategoryViewController: UIViewController {
     private let background = UIColor(resource: .whiteDay)
     
     private let titleLabel = UILabel()
-    private let titleText = "Новая категория"
+    private let screenTitle: String
     
     private let categoryNameTextField = UITextField()
     private let textFieldPlaceholder = "Введите название категории"
@@ -27,11 +27,16 @@ final class NewCategoryViewController: UIViewController {
     //MARK: - Properties
     
     private let viewModel: CategoryViewModel
+    private let initialCategoryTitle: String?
     
     //MARK: - Init
     
-    init(viewModel: CategoryViewModel) {
+    init(viewModel: CategoryViewModel,
+         screenTitle: String = "Новая категория",
+         initialCategoryTitle: String? = nil) {
         self.viewModel = viewModel
+        self.initialCategoryTitle = initialCategoryTitle
+        self.screenTitle = screenTitle
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -46,6 +51,11 @@ final class NewCategoryViewController: UIViewController {
         
         configView()
         bindViewModel()
+        
+        if let initialCategoryTitle {
+            categoryNameTextField.text = initialCategoryTitle
+            viewModel.categoryNameChanged(initialCategoryTitle)
+        }
     }
     
     //MARK: - Private Methods
@@ -78,7 +88,7 @@ final class NewCategoryViewController: UIViewController {
 
 extension NewCategoryViewController {
     private func configView() {
-        navigationItem.title = titleText
+        navigationItem.title = screenTitle
         
         configTableView()
         configButton()

@@ -1,5 +1,9 @@
 import CoreData
 
+private enum CategoryStoreError: Error {
+    case duplicateTitle
+}
+
 final class TrackerCategoryStore: NSObject {
     private let context: NSManagedObjectContext
     
@@ -72,6 +76,50 @@ final class TrackerCategoryStore: NSObject {
         let foundTrackers = try context.fetch(request)
         
         trackerCategoryCD.trackers = NSSet(array: foundTrackers)
+    }
+    
+    func updateCategoryTitle(oldTitle: String, newTitle: String) throws {
+        let trimmed = newTitle.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
+
+        if trimmed == oldTitle { return }
+
+        if try categoryExists(withTitle: trimmed) {
+            throw CategoryStoreError.duplicateTitle
+        }
+
+        let request = TrackerCategoryCD.fetchRequest()
+        request.predicate = NSPredicate(format: "category == %@", oldTitle)
+        request.fetchLimit = 1
+
+        guard let entity = try context.fetch(request).first else { return }
+
+        entity.category = trimmed
+        try context.save()
+    }
+    
+    func deleteCategory(title: String) throws {
+        let request = TrackerCategoryCD.fetchRequest()
+        request.predicate = NSPredicate(format: "category == %@", title)
+
+        for entity in try context.fetch(request) {
+            
+            (entity.trackers?.allObjects ?? [])
+                .compactMap { $0 as? TrackerCD }
+                .forEach(context.delete)
+
+            context.delete(entity)
+        }
+
+        try context.save()
+    }
+    
+    private func categoryExists(withTitle title: String) throws -> Bool {
+        let request = TrackerCategoryCD.fetchRequest()
+        request.predicate = NSPredicate(format: "category == %@", title)
+        request.fetchLimit = 1
+
+        return try context.count(for: request) > 0
     }
     
     private func refreshCache() {

@@ -15,12 +15,16 @@ final class CategoryViewModel {
     var onCreateButtonStateChanged: ((Bool) -> Void)?
     var onCategoryCreated: (() -> Void)?
     
+    var onEditCategory: ((String) -> Void)?
+    
     //MARK: - Properties
     
     private let store: TrackerCategoryStore
     private var cellModels: [CategoryCellViewModel] = []
     private var currentCategoryTitle = ""
     private var selectedCategoryTitle: String?
+    
+    private var editingCategoryTitle: String?
     
     //MARK: - Init
     
@@ -64,9 +68,27 @@ final class CategoryViewModel {
     
     func createCategory() {
         guard !currentCategoryTitle.isEmpty else { return }
-        
-        addCategory(with: currentCategoryTitle)
+
+        if let editing = editingCategoryTitle {
+            try? store.updateCategoryTitle(oldTitle: editing, newTitle: currentCategoryTitle)
+        } else {
+            addCategory(with: currentCategoryTitle)
+        }
+
         onCategoryCreated?()
+    }
+    
+    func requestEditCategory(at row: Int) {
+        onEditCategory?(store.categories[row].category)
+    }
+
+    func deleteCategory(at row: Int) {
+        try? store.deleteCategory(title: store.categories[row].category)
+    }
+
+    func startEditing(categoryTitle: String) {
+        editingCategoryTitle = categoryTitle
+        currentCategoryTitle = categoryTitle
     }
     
     //MARK: - Private Methods
