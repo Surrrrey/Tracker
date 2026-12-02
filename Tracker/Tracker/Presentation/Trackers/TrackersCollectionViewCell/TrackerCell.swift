@@ -39,7 +39,7 @@ final class TrackerCell: UICollectionViewCell {
     }
     
     var completedDays = 0 {
-        didSet { dayCompletedLabel.text = daysPluralized(completedDays) }
+        didSet { dayCompletedLabel.text = completedDays.daysPluralized }
     }
     
     var tracker: Tracker? {
@@ -70,23 +70,7 @@ final class TrackerCell: UICollectionViewCell {
         ? completedButtonAlpha
         : 1
     }
-    
-    private func daysPluralized(_ count: Int) -> String {
-        let last = count % 10
-        let tens = count % 100
-        let form: String
-        if (11...14).contains(tens) {
-            form = "дней"
-        } else if last == 1 {
-            form = "день"
-        } else if (2...4).contains(last) {
-            form = "дня"
-        } else {
-            form = "дней"
-        }
-        return "\(count) \(form)"
-    }
-    
+        
     private func configCell(with tracker: Tracker) {
         colorView.backgroundColor = tracker.color
         
