@@ -32,6 +32,7 @@ final class TrackersViewController: UIViewController {
     private let trackersCollectionView = UICollectionView(frame: .zero, collectionViewLayout: UICollectionViewFlowLayout())
     private let minimumInteritemSpacingForSection = 9.0
     private let cellHeight = 148.0
+    private let collectionViewHeaderHeight = 34.0
     
     private var emptyTrackersImageView = UIImageView()
     private let emptyTrackersImage = UIImage(resource: .dizzy)
@@ -52,6 +53,16 @@ final class TrackersViewController: UIViewController {
     private var currentDay = Date() {
         didSet {
             reloadContent()
+        }
+    }
+    
+    private var sections: [(categoryTitle: String, trackers: [Tracker])] {
+        categories.compactMap { category in
+            let trackers = category.trackers.filter { $0.isScheduled(on: currentDay) }
+            
+            return trackers.isEmpty
+            ? nil
+            : (categoryTitle: category.category, trackers: trackers)
         }
     }
     
@@ -115,10 +126,10 @@ final class TrackersViewController: UIViewController {
         categories = categoryStore.categories
         completedTrackers = recordStore.records
         
-        let isEmpty = visibleTrackers.isEmpty
+        let isEmpty = sections.isEmpty
         
         if isEmpty {
-            trackersCollectionView.removeFromSuperview()
+            trackersCollectionView.isHidden = true
             if emptyTrackersImageView.superview == nil {
                 configEmptyImage()
                 configEmptyLabel()
@@ -126,7 +137,7 @@ final class TrackersViewController: UIViewController {
         } else {
             emptyTrackersImageView.removeFromSuperview()
             emptyTrackersLabel.removeFromSuperview()
-            configCollectionView()
+            trackersCollectionView.isHidden = false
             trackersCollectionView.reloadData()
         }
         
@@ -169,8 +180,12 @@ final class TrackersViewController: UIViewController {
 //MARK: - Data Source
 
 extension TrackersViewController: UICollectionViewDataSource {
+    func numberOfSections(in collectionView: UICollectionView) -> Int {
+        sections.count
+    }
+    
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        visibleTrackers.count
+        sections[section].trackers.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
@@ -178,7 +193,7 @@ extension TrackersViewController: UICollectionViewDataSource {
 
         guard let cell else { return UICollectionViewCell(frame: .zero)}
         
-        let tracker = visibleTrackers[indexPath.item]
+        let tracker = sections[indexPath.section].trackers[indexPath.item]
 
         cell.tracker = tracker
         cell.isCompleted = isTrackerCompleted(tracker)
@@ -199,6 +214,29 @@ extension TrackersViewController: UICollectionViewDataSource {
         
         return cell
     }
+    
+    func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
+        var id: String
+        switch kind {
+    case UICollectionView.elementKindSectionHeader:
+        id = SupplementaryView.reuseIdentifier
+        case UICollectionView.elementKindSectionFooter:
+        id = ""
+        default :
+        id = ""
+    }
+    
+    let view = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: id, for: indexPath) as? SupplementaryView
+    
+    guard let view else {
+        print("Failed to supply a supplementary view")
+        return UICollectionReusableView()}
+    
+        view.titleLabel.text = sections[indexPath.section].categoryTitle
+    
+    return view
+
+    }
 }
 
 //MARK: - Delegate Flow
@@ -213,7 +251,11 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
-        UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
+        UIEdgeInsets(top: 12, left: 0, bottom: 16, right: 0)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
+        CGSize(width: collectionView.frame.width, height: collectionViewHeaderHeight)
     }
 }
 
@@ -228,6 +270,7 @@ extension TrackersViewController {
         configNavigationBar()
         configTitleLabel()
         configSearchField()
+        configCollectionView()
     }
     
     private func configNavigationBar() {
@@ -306,6 +349,7 @@ extension TrackersViewController {
         setDelegate()
         setDataSource()
         registerCell()
+        registerHeader()
         
         trackersCollectionView.allowsMultipleSelection = false
         
@@ -331,6 +375,10 @@ extension TrackersViewController {
     
     private func registerCell() {
         trackersCollectionView.register(TrackerCell.self, forCellWithReuseIdentifier: TrackerCell.reuseIdentifier)
+    }
+    
+    private func registerHeader() {
+        trackersCollectionView.register(SupplementaryView.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: SupplementaryView.reuseIdentifier)
     }
     
     private func configEmptyImage() {
