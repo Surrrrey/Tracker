@@ -102,7 +102,7 @@ final class TrackersViewController: UIViewController {
                 for tracker in category.trackers {
                     try self.trackerStore.addNewTracker(tracker)
                 }
-                try self.categoryStore.addNewTrackerCategory(category)
+                try self.categoryStore.addTrackers(category.trackers, toCategoryTitle: category.category)
             } catch {
                 print("Save failed:", error)
             }

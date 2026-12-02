@@ -32,13 +32,30 @@ final class TrackerCategoryStore: NSObject {
     func performFetch() throws {
         try fetchedResultsController.performFetch()
         refreshCache()
+        onCategoriesChanged?()
+    }
+    
+    func addTrackers(_ trackers: [Tracker], toCategoryTitle title: String) throws {
+        let request = TrackerCategoryCD.fetchRequest()
+        request.predicate = NSPredicate(format: "category == %@", title)
+        request.fetchLimit = 1
+        
+        let existingEntity = try context.fetch(request).first
+        
+        let currentTrackers = existingEntity.map {
+            makeCategory(from: $0)?.trackers ?? []
+        } ?? []
+        
+        let merged = TrackerCategory(category: title, trackers: currentTrackers + trackers)
+        
+        let entity = existingEntity ?? TrackerCategoryCD(context: context)
+        try updateExistingTrackerCategory(entity, with: merged)
+        
+        try context.save()
     }
     
     func addNewTrackerCategory(_ trackerCategory: TrackerCategory) throws {
-        let newTrackerCategory = TrackerCategoryCD(context: context)
-        try updateExistingTrackerCategory(newTrackerCategory, with: trackerCategory)
-        
-        try context.save()
+        try addTrackers(trackerCategory.trackers, toCategoryTitle: trackerCategory.category)
     }
     
     func updateExistingTrackerCategory(_ trackerCategoryCD: TrackerCategoryCD, with trackerCategory: TrackerCategory) throws {

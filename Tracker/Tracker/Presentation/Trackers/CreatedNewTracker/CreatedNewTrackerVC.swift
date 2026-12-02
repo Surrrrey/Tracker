@@ -60,6 +60,8 @@ final class CreatedNewTrackerVC: UIViewController {
     
     var onTrackerCreated: ((TrackerCategory) -> Void)?
     
+    private var pickedCategory: TrackerCategory?
+    
     //MARK: - Lifecycle
     
     override func viewDidLoad() {
@@ -97,13 +99,17 @@ final class CreatedNewTrackerVC: UIViewController {
     private func createTracker() {
         let name = currentTrackerName()
         
+        let pickedCategory = pickedCategory?.category
+        
+        guard let pickedCategory else { return }
+        
         let tracker = Tracker(id: UUID(),
                               name: name,
                               color: pickedColor ?? .colorSelection1,
                               emoji: pickedEmoji ?? "🐱",
                               schedule: pickedSchedule)
         
-        let category = TrackerCategory(category: "Заглушка", trackers: [tracker])
+        let category = TrackerCategory(category: pickedCategory, trackers: [tracker])
         
         onTrackerCreated?(category)
         dismiss(animated: true)
@@ -138,6 +144,11 @@ extension CreatedNewTrackerVC: UITableViewDataSource {
             guard let settingsCell = cell as? SettingsCell else { return UITableViewCell() }
             
             settingsCell.setText(with: indexPath)
+            
+            if indexPath.row == 0 {
+                settingsCell.setPickedDaysText(with: pickedCategory?.category ?? "")
+            }
+
             if indexPath.row == 1 {
                 settingsCell.setPickedDaysText(with: formatSchedule(pickedSchedule))
             }
@@ -160,14 +171,25 @@ extension CreatedNewTrackerVC: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if indexPath.row == 0 {
-            //TODO: Category
+            let categoriesVC = CategoryViewController(preselectedTitle: pickedCategory?.category)
+            
+            categoriesVC.onCategoryPicked = { [weak self] category in
+                self?.pickedCategory = category
+                self?.settingsTableView.reloadData()
+                self?.updateCreateButtonState()
+            }
+            
+            ViewControllerSwitcher.shared.presentNavigationController(from: self, categoriesVC)
+            
         }
+        
         if indexPath.row == 1 {
             let scheduleVC = ScheduleSettingsViewController()
             
             if case let .weekly(days) = pickedSchedule {
                 scheduleVC.currentDays = days
             }
+            
             if case .daily = pickedSchedule {
                 scheduleVC.currentDays.insert(Weekday.monday)
                 scheduleVC.currentDays.insert(Weekday.tuesday)
@@ -211,10 +233,11 @@ extension CreatedNewTrackerVC: TextFieldCellDelegate {
             hasSchedule = true
         }
         
-        let hasEmoji = pickedEmoji != nil ? true : false
-        let hasColor = pickedColor != nil ? true : false
+        let hasEmoji = pickedEmoji != nil
+        let hasColor = pickedColor != nil
+        let hasCategory = pickedCategory != nil
         
-        if hasName && hasSchedule && hasEmoji && hasColor {
+        if hasName && hasSchedule && hasEmoji && hasColor && hasCategory {
             createButton.isEnabled = true
             createButton.backgroundColor = createButtonActiveColor
         } else {
@@ -222,12 +245,6 @@ extension CreatedNewTrackerVC: TextFieldCellDelegate {
             createButton.backgroundColor = createButtonDisabledColor
         }
     }
-}
-
-//MARK: - Collection View
-
-extension CreatedNewTrackerVC {
-    
 }
 
 //MARK: - Collection View Data Source

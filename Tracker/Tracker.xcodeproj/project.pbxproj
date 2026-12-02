@@ -23,6 +23,10 @@
 		577FF8E130BC5A780071D256 /* FirstVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF8E030BC5A710071D256 /* FirstVC.swift */; };
 		577FF8E330BC5A7F0071D256 /* SecondVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF8E230BC5A7D0071D256 /* SecondVC.swift */; };
 		577FF8E530BC661E0071D256 /* UserDefaultsKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF8E430BC66190071D256 /* UserDefaultsKey.swift */; };
+		577FF90230BC83EF0071D256 /* CategoryVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF90130BC83EB0071D256 /* CategoryVC.swift */; };
+		577FF90430BC83F80071D256 /* CategoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF90330BC83F30071D256 /* CategoryViewModel.swift */; };
+		577FF90830BC85230071D256 /* CategoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF90730BC851E0071D256 /* CategoryCell.swift */; };
+		577FF90A30BCA9CC0071D256 /* NewCategoryVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 577FF90930BCA9BC0071D256 /* NewCategoryVC.swift */; };
 		57945F5A30A4CC260071F891 /* ColorPickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57945F5930A4CC220071F891 /* ColorPickerCell.swift */; };
 		57945F5C30A4CC310071F891 /* EmojiPickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57945F5B30A4CC290071F891 /* EmojiPickerCell.swift */; };
 		57945F8C30A8A2950071F891 /* SupplementaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57945F8B30A8A27E0071F891 /* SupplementaryView.swift */; };
@@ -81,6 +85,10 @@
 		577FF8E030BC5A710071D256 /* FirstVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstVC.swift; sourceTree = "<group>"; };
 		577FF8E230BC5A7D0071D256 /* SecondVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondVC.swift; sourceTree = "<group>"; };
 		577FF8E430BC66190071D256 /* UserDefaultsKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsKey.swift; sourceTree = "<group>"; };
+		577FF90130BC83EB0071D256 /* CategoryVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryVC.swift; sourceTree = "<group>"; };
+		577FF90330BC83F30071D256 /* CategoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryViewModel.swift; sourceTree = "<group>"; };
+		577FF90730BC851E0071D256 /* CategoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCell.swift; sourceTree = "<group>"; };
+		577FF90930BCA9BC0071D256 /* NewCategoryVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewCategoryVC.swift; sourceTree = "<group>"; };
 		57945F5930A4CC220071F891 /* ColorPickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPickerCell.swift; sourceTree = "<group>"; };
 		57945F5B30A4CC290071F891 /* EmojiPickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiPickerCell.swift; sourceTree = "<group>"; };
 		57945F8B30A8A27E0071F891 /* SupplementaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplementaryView.swift; sourceTree = "<group>"; };
@@ -232,6 +240,26 @@
 			path = Onboarding;
 			sourceTree = "<group>";
 		};
+		577FF8FE30BC82EF0071D256 /* Schedule */ = {
+			isa = PBXGroup;
+			children = (
+				57CE4A90309D93F400B96C4C /* ScheduleSettingsVC.swift */,
+				57CE4A92309D9DCD00B96C4C /* SchedulePickerCell.swift */,
+			);
+			path = Schedule;
+			sourceTree = "<group>";
+		};
+		577FF90030BC83DC0071D256 /* Category */ = {
+			isa = PBXGroup;
+			children = (
+				577FF90130BC83EB0071D256 /* CategoryVC.swift */,
+				577FF90330BC83F30071D256 /* CategoryViewModel.swift */,
+				577FF90730BC851E0071D256 /* CategoryCell.swift */,
+				577FF90930BCA9BC0071D256 /* NewCategoryVC.swift */,
+			);
+			path = Category;
+			sourceTree = "<group>";
+		};
 		57945F5830A4CC150071F891 /* CollectionViewCells */ = {
 			isa = PBXGroup;
 			children = (
@@ -294,10 +322,11 @@
 		57CE4A473097814C00B96C4C /* CreatedNewTracker */ = {
 			isa = PBXGroup;
 			children = (
-				57CE4A90309D93F400B96C4C /* ScheduleSettingsVC.swift */,
 				57CE4A453097692100B96C4C /* CreatedNewTrackerVC.swift */,
-				57945F5830A4CC150071F891 /* CollectionViewCells */,
 				57CE4A483097816E00B96C4C /* TableViewCells */,
+				57945F5830A4CC150071F891 /* CollectionViewCells */,
+				577FF90030BC83DC0071D256 /* Category */,
+				577FF8FE30BC82EF0071D256 /* Schedule */,
 			);
 			path = CreatedNewTracker;
 			sourceTree = "<group>";
@@ -305,7 +334,6 @@
 		57CE4A483097816E00B96C4C /* TableViewCells */ = {
 			isa = PBXGroup;
 			children = (
-				57CE4A92309D9DCD00B96C4C /* SchedulePickerCell.swift */,
 				57CE4A493097819E00B96C4C /* TextFieldCell.swift */,
 				57CE4A4B309781C400B96C4C /* SettingsCell.swift */,
 			);
@@ -469,7 +497,9 @@
 				575CB87A308F9F8A00A0F024 /* AppDelegate.swift in Sources */,
 				577FF8E330BC5A7F0071D256 /* SecondVC.swift in Sources */,
 				57CE4A8D309B4E8200B96C4C /* TrackerCell.swift in Sources */,
+				577FF90230BC83EF0071D256 /* CategoryVC.swift in Sources */,
 				575CB87B308F9F8A00A0F024 /* SceneDelegate.swift in Sources */,
+				577FF90A30BCA9CC0071D256 /* NewCategoryVC.swift in Sources */,
 				57CE4A8F309C4D9600B96C4C /* TrackerCellHeader.swift in Sources */,
 				57945F5A30A4CC260071F891 /* ColorPickerCell.swift in Sources */,
 				57CE4A2B3096194900B96C4C /* Schedule.swift in Sources */,
@@ -485,10 +515,12 @@
 				575CB88F308FB09F00A0F024 /* StatisticVC.swift in Sources */,
 				57945F8C30A8A2950071F891 /* SupplementaryView.swift in Sources */,
 				57CE4A443097669100B96C4C /* ViewControllerSwitcher.swift in Sources */,
+				577FF90830BC85230071D256 /* CategoryCell.swift in Sources */,
 				57CE4A91309D941100B96C4C /* ScheduleSettingsVC.swift in Sources */,
 				57CE4A1D3096169900B96C4C /* TrackerRecord.swift in Sources */,
 				575CB88B308FAD4900A0F024 /* TabBarController.swift in Sources */,
 				5778347230AC9EC90074636A /* TrackerCategoryStore.swift in Sources */,
+				577FF90430BC83F80071D256 /* CategoryViewModel.swift in Sources */,
 				57945FD430AA122A0071F891 /* ScheduleTransformer.swift in Sources */,
 				575CB87D308F9F8A00A0F024 /* TrackersVC.swift in Sources */,
 				5778347030AC9EC00074636A /* TrackerRecordStore.swift in Sources */,
