@@ -6,6 +6,7 @@ struct Tracker {
     let color: UIColor
     let emoji: String
     let schedule: Schedule
+    let isPinned: Bool
     
     func isScheduled(on date: Date) -> Bool {
         switch schedule {
@@ -18,5 +19,16 @@ struct Tracker {
             
             return days.contains(current)            
         }
+    }
+}
+
+extension Tracker {
+    func withIsPinned(_ isPinned: Bool) -> Tracker {
+        Tracker(id: id,
+                name: name,
+                color: color,
+                emoji: emoji,
+                schedule: schedule,
+                isPinned: isPinned)
     }
 }

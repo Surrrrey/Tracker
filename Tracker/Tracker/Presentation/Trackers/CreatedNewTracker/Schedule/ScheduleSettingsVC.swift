@@ -35,11 +35,6 @@ final class ScheduleSettingsViewController: UIViewController {
         
         configView()
     }
-    
-    //MARK: - Public Methods
-    
-    //MARK: - Private Methods
-    
 }
 
 //MARK: - Data Source
