@@ -19,6 +19,7 @@ final class TrackerCell: UICollectionViewCell {
     private let dayCompletedLabel = UILabel()
     private let dayCompletedFont = UIFont.systemFont(ofSize: 12, weight: .medium)
     private let dayCompletedTextColor = UIColor(resource: .blackDay)
+    private let dayCompletedLabelText = TranslateConstant.dayCompletedDefault
     
     private let completeButton = UIButton()
     private let completeButtonImage = UIImage(systemName: "plus")
@@ -148,7 +149,7 @@ extension TrackerCell {
     }
     
     private func configDayCompletedLabel() {
-        dayCompletedLabel.text = "0 дней" //TODO: - Реализовать подсчёт дней
+        dayCompletedLabel.text = dayCompletedLabelText
         dayCompletedLabel.font = dayCompletedFont
         dayCompletedLabel.textColor = dayCompletedTextColor
         

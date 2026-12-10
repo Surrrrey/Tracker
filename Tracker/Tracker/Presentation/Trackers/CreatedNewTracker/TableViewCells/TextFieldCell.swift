@@ -14,7 +14,7 @@ final class TextFieldCell: UITableViewCell {
     private let background = UIColor(resource: .backgroundDay)
     
     let textField = UITextField()
-    private let textFieldPlaceholder = "Введите название трекера"
+    private let textFieldPlaceholder = TranslateConstant.enterTrackerName
     
     private let clearTextFieldButton = UIButton()
     private let clearButtonImage = UIImage(systemName: "xmark.circle")

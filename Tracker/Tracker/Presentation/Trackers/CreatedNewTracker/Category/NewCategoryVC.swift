@@ -8,7 +8,7 @@ final class NewCategoryViewController: UIViewController {
     private let screenTitle: String
     
     private let categoryNameTextField = UITextField()
-    private let textFieldPlaceholder = "Введите название категории"
+    private let textFieldPlaceholder = TranslateConstant.enterCategoryName
     private let textFieldBackground = UIColor(resource: .backgroundDay)
     private let textFieldPadding = 16.0
     private let textFieldFont = UIFont.systemFont(ofSize: 17, weight: .regular)
@@ -20,7 +20,7 @@ final class NewCategoryViewController: UIViewController {
     private let buttonHeight = 60.0
     private let buttonActiveBackground = UIColor(resource: .blackDay)
     private let buttonDisabledBackground = UIColor(resource: .ypGray)
-    private let buttonText = "Готово"
+    private let buttonText = TranslateConstant.done
     private let buttonFont = UIFont.systemFont(ofSize: 16, weight: .medium)
     private let buttonTextColor = UIColor(resource: .whiteDay)
     
@@ -32,7 +32,7 @@ final class NewCategoryViewController: UIViewController {
     //MARK: - Init
     
     init(viewModel: CategoryViewModel,
-         screenTitle: String = "Новая категория",
+         screenTitle: String = TranslateConstant.newCategory,
          initialCategoryTitle: String? = nil) {
         self.viewModel = viewModel
         self.initialCategoryTitle = initialCategoryTitle

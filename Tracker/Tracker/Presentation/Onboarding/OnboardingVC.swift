@@ -3,8 +3,8 @@ import UIKit
 final class OnboardingViewController: UIPageViewController {
     
     private let label = UILabel()
-    private let labelFirstText = "Отслеживайте только то, что хотите"
-    private let labelSecondText = "Даже если это не литры воды и йога"
+    private let labelFirstText = TranslateConstant.onboardingFirstScreen
+    private let labelSecondText = TranslateConstant.onboardingSecondScreen
     private let labelFont = UIFont.systemFont(ofSize: 32,weight: .bold)
     private let labelTextColor = UIColor(resource: .blackDay)
     
@@ -13,7 +13,7 @@ final class OnboardingViewController: UIPageViewController {
     private let buttonHeight = 60.0
     private let buttonCornerRadius = 16.0
     
-    private let buttonText = "Вот это технологии!"
+    private let buttonText = TranslateConstant.onboardingButtonText
     private let buttonTextFont = UIFont.systemFont(ofSize: 16,weight: .medium)
     private let buttonTextColor = UIColor(resource: .whiteDay)
     

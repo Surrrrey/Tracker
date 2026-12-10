@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		5737630030C084C000860201 /* Pluralized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573762FF30C084B700860201 /* Pluralized.swift */; };
+		5737631530C82E3100860201 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5737631330C82E3100860201 /* Localizable.strings */; };
+		5737631B30C85C1200860201 /* TranslateConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5737631A30C85C0800860201 /* TranslateConstant.swift */; };
 		57447E1730B37D960016E452 /* UIColorTransformer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57447E1630B37D8B0016E452 /* UIColorTransformer.swift */; };
 		575CB876308F9F8A00A0F024 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 575CB86B308F9F8A00A0F024 /* Assets.xcassets */; };
 		575CB878308F9F8A00A0F024 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 575CB86E308F9F8A00A0F024 /* LaunchScreen.storyboard */; };
@@ -67,6 +69,10 @@
 
 /* Begin PBXFileReference section */
 		573762FF30C084B700860201 /* Pluralized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pluralized.swift; sourceTree = "<group>"; };
+		5737631430C82E3100860201 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5737631830C82EB800860201 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		5737631930C82EB800860201 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5737631A30C85C0800860201 /* TranslateConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslateConstant.swift; sourceTree = "<group>"; };
 		57447E1630B37D8B0016E452 /* UIColorTransformer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIColorTransformer.swift; sourceTree = "<group>"; };
 		575CB81A308E5FF200A0F024 /* Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		575CB833308E5FF400A0F024 /* TrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -149,6 +155,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		5737631230C82E0600860201 /* Resource */ = {
+			isa = PBXGroup;
+			children = (
+				5737631330C82E3100860201 /* Localizable.strings */,
+			);
+			path = Resource;
+			sourceTree = "<group>";
+		};
 		575CB811308E5FF200A0F024 = {
 			isa = PBXGroup;
 			children = (
@@ -177,6 +191,7 @@
 				57CE4A28309618B800B96C4C /* Services */,
 				57945FDE30AC37030071F891 /* CoreData */,
 				575CB86A308F9F8A00A0F024 /* AppDelegate.swift */,
+				5737631230C82E0600860201 /* Resource */,
 				575CB86B308F9F8A00A0F024 /* Assets.xcassets */,
 				575CB86C308F9F8A00A0F024 /* Info.plist */,
 				575CB86E308F9F8A00A0F024 /* LaunchScreen.storyboard */,
@@ -312,6 +327,7 @@
 		57CE4A423097668600B96C4C /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				5737631A30C85C0800860201 /* TranslateConstant.swift */,
 				573762FF30C084B700860201 /* Pluralized.swift */,
 				577FF8E430BC66190071D256 /* UserDefaultsKey.swift */,
 				57447E1630B37D8B0016E452 /* UIColorTransformer.swift */,
@@ -449,6 +465,7 @@
 			knownRegions = (
 				en,
 				Base,
+				ru,
 			);
 			mainGroup = 575CB811308E5FF200A0F024;
 			minimizedProjectReferenceProxies = 1;
@@ -470,6 +487,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				575CB876308F9F8A00A0F024 /* Assets.xcassets in Resources */,
+				5737631530C82E3100860201 /* Localizable.strings in Resources */,
 				575CB878308F9F8A00A0F024 /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -503,6 +521,7 @@
 				577FF90230BC83EF0071D256 /* CategoryVC.swift in Sources */,
 				575CB87B308F9F8A00A0F024 /* SceneDelegate.swift in Sources */,
 				577FF90A30BCA9CC0071D256 /* NewCategoryVC.swift in Sources */,
+				5737631B30C85C1200860201 /* TranslateConstant.swift in Sources */,
 				57CE4A8F309C4D9600B96C4C /* TrackerCellHeader.swift in Sources */,
 				57945F5A30A4CC260071F891 /* ColorPickerCell.swift in Sources */,
 				57CE4A2B3096194900B96C4C /* Schedule.swift in Sources */,
@@ -565,10 +584,20 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
+		5737631330C82E3100860201 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5737631430C82E3100860201 /* en */,
+				5737631930C82EB800860201 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
 		575CB86E308F9F8A00A0F024 /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
 				575CB86D308F9F8A00A0F024 /* Base */,
+				5737631830C82EB800860201 /* ru */,
 			);
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
@@ -651,6 +680,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -715,6 +745,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";

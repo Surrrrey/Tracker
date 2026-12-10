@@ -4,7 +4,9 @@ final class CreatedNewTrackerVC: UIViewController {
     
     //MARK: - Layout Properties
     
-    private var mainTitleText: String { editingTracker == nil ? "Новая привычка" : "Редактирование привычки" }
+    private var mainTitleText: String { editingTracker == nil ? TranslateConstant.newTracker : TranslateConstant.editTracker }
+    
+    private let everyDayScheduleText = TranslateConstant.scheduleEveryDay
     
     private let completedDaysLabel = UILabel()
     private let completedDaysFont = UIFont.systemFont(ofSize: 32, weight: .bold)
@@ -32,15 +34,16 @@ final class CreatedNewTrackerVC: UIViewController {
     private let collectionViewMinimumInteritemSpacing = 5.0
     
     private let collectionViewHeaderHeight = 34.0
-    private let emojisSectionHeaderText = "Emoji"
-    private let colorsSectionHeaderText = "Цвет"
+    private let emojisSectionHeaderText = TranslateConstant.emoji
+    private let colorsSectionHeaderText = TranslateConstant.color
     
     private let cancelButton = UIButton()
     private let cancelButtonColor = UIColor(resource: .ypRed)
+    private let cancelButtonText = TranslateConstant.cancel
     private let borderWidth = 1.0
     
     private let createButton = UIButton()
-    private var createButtonText: String { editingTracker == nil ? "Создать" : "Сохранить" }
+    private var createButtonText: String { editingTracker == nil ? TranslateConstant.create : TranslateConstant.save }
     private let createButtonTextColor = UIColor(resource: .whiteDay)
     private let createButtonActiveColor = UIColor(resource: .blackDay)
     private let createButtonDisabledColor = UIColor(resource: .ypGray)
@@ -112,7 +115,7 @@ final class CreatedNewTrackerVC: UIViewController {
         case .none:
             return ""
         case .daily:
-            return "Каждый день"
+            return everyDayScheduleText
         case .weekly(let days):
             guard !days.isEmpty else {
                 return ""
@@ -538,7 +541,7 @@ extension CreatedNewTrackerVC {
     }
     
     private func configCancelButton() {
-        cancelButton.setTitle("Отменить", for: .normal)
+        cancelButton.setTitle(cancelButtonText, for: .normal)
         cancelButton.setTitleColor(cancelButtonColor, for: .normal)
         cancelButton.layer.cornerRadius = cornerRadius
         cancelButton.layer.masksToBounds = true

@@ -10,8 +10,8 @@ final class SettingsCell: UITableViewCell {
     private let textFont = UIFont.systemFont(ofSize: 17, weight: .regular)
     private let textColor = UIColor(resource: .blackDay)
     
-    private let firstSettingsCategory = "Категория"
-    private let secondSettingsCategory = "Расписание"
+    private let firstSettingsCategory = TranslateConstant.category
+    private let secondSettingsCategory = TranslateConstant.schedule
     
     private let pickedOptionsLabel = UILabel()
     private let pickedOptionsLabelTextFont = UIFont.systemFont(ofSize: 17, weight: .regular)

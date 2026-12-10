@@ -4,13 +4,13 @@ extension Int {
         let tens = self % 100
         let form: String
         if (11...14).contains(tens) {
-            form = "дней"
+            form = TranslateConstant.dayPluralizeZeroAndMany
         } else if last == 1 {
-            form = "день"
+            form = TranslateConstant.dayPluralizeOne
         } else if (2...4).contains(last) {
-            form = "дня"
+            form = TranslateConstant.dayPluralizeFew
         } else {
-            form = "дней"
+            form = TranslateConstant.dayPluralizeZeroAndMany
         }
         return "\(self) \(form)"
     }

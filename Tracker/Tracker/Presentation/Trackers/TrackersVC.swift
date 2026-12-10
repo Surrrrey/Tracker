@@ -16,7 +16,7 @@ final class TrackersViewController: UIViewController {
     private let datePickerBackgroundColor = UIColor(resource: .datePickerBackground) //Unused
     
     private let titleLabel = UILabel()
-    private let titleText = "Трекеры"
+    private let titleText = TranslateConstant.trackers
     private let titleFont = UIFont.systemFont(ofSize: 34, weight: .bold)
     
     private let dateLabel = UILabel()
@@ -25,7 +25,7 @@ final class TrackersViewController: UIViewController {
     
     private let searchField = UISearchTextField()
     private let searchFieldBackgroundColor = UIColor(resource: .searchFieldBackground)
-    private let searchFieldPlaceholder = "Поиск"
+    private let searchFieldPlaceholder = TranslateConstant.search
     private let searchFieldHeight = 36.0
     private let searchFieldFont = UIFont.systemFont(ofSize: 17, weight: .regular)
     
@@ -40,8 +40,8 @@ final class TrackersViewController: UIViewController {
     private let emptyImageSize = CGSize(width: 80, height: 80)
     
     private let emptyTrackersLabel = UILabel()
-    private let emptyTrackersLabelText = "Что будем отслеживать?"
-    private let emptyTrackersSearchText = "Ничего не найдено"
+    private let emptyTrackersLabelText = TranslateConstant.emptyTrackers
+    private let emptyTrackersSearchText = TranslateConstant.emptySearch
     private let emptyTrackersLabelFont = UIFont.systemFont(ofSize: 12, weight: .medium)
     private let emptyTrackersLabelTextColor = UIColor(resource: .blackDay)
     
@@ -72,7 +72,7 @@ final class TrackersViewController: UIViewController {
             .filter { $0.isPinned && $0.isScheduled(on: currentDay) && matchesSearch($0) }
 
         if !pinned.isEmpty {
-            result.append((categoryTitle: "Закреплённые", trackers: pinned))
+            result.append((categoryTitle: TranslateConstant.pinCategory, trackers: pinned))
         }
 
         result += categories.compactMap { category in
@@ -225,14 +225,14 @@ final class TrackersViewController: UIViewController {
     }
     
     private func confirmDelete(tracker: Tracker) {
-        let alert = UIAlertController(title: "Уверены что хотите удалить трекер?",
+        let alert = UIAlertController(title: TranslateConstant.deleteTrackerAlertTitle,
                                       message: nil,
                                       preferredStyle: .actionSheet)
 
-        alert.addAction(UIAlertAction(title: "Удалить", style: .destructive) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: TranslateConstant.delete, style: .destructive) { [weak self] _ in
             self?.deleteTracker(tracker)
         })
-        alert.addAction(UIAlertAction(title: "Отменить", style: .cancel))
+        alert.addAction(UIAlertAction(title: TranslateConstant.cancel, style: .cancel))
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
             self?.present(alert, animated: true)
@@ -367,15 +367,15 @@ extension TrackersViewController: UICollectionViewDelegateFlowLayout {
         let tracker = sections[indexPath.section].trackers[indexPath.item]
 
         return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
-            let edit = UIAction(title: "Редактировать") { [weak self] _ in
+            let edit = UIAction(title: TranslateConstant.edit) { [weak self] _ in
                 self?.presentEditTracker(for: tracker)
             }
 
-            let pin = UIAction(title: tracker.isPinned ? "Открепить" : "Закрепить") { [weak self] _ in
+            let pin = UIAction(title: tracker.isPinned ? TranslateConstant.unpin : TranslateConstant.pin) { [weak self] _ in
                 self?.togglePin(for: tracker)
             }
 
-            let delete = UIAction(title: "Удалить",
+            let delete = UIAction(title: TranslateConstant.delete,
                                   attributes: .destructive) { [weak self] _ in
                 self?.confirmDelete(tracker: tracker)
             }

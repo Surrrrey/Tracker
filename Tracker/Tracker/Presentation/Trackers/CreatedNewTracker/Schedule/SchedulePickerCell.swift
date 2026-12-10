@@ -37,7 +37,7 @@ final class SchedulePickerCell: UITableViewCell {
     }
     
     func configureEveryDaySetting(isSelected: Bool, onToggle: @escaping (Bool) -> Void) {
-        titleLabel.text = "Каждый день"
+        titleLabel.text = TranslateConstant.scheduleEveryDay
         switcher.isOn = isSelected
         onSwitchToggle = onToggle
     }

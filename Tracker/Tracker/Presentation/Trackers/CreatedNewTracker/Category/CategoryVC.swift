@@ -5,7 +5,7 @@ final class CategoryViewController: UIViewController {
     private let background = UIColor(resource: .whiteDay)
     
     private let titleLabel = UILabel()
-    private let titleText = "Категория"
+    private let titleText = TranslateConstant.category
     
     private let categoriesTableView = UITableView(frame: .zero, style: .plain)
     private var tableHeightConstraint: NSLayoutConstraint?
@@ -15,7 +15,7 @@ final class CategoryViewController: UIViewController {
     private let addCategoryButton = UIButton()
     private let buttonHeight = 60.0
     private let buttonBackground = UIColor(resource: .blackDay)
-    private let buttonText = "Добавить категорию"
+    private let buttonText = TranslateConstant.categoryCreate
     private let buttonFont = UIFont.systemFont(ofSize: 16, weight: .medium)
     private let buttonTextColor = UIColor(resource: .whiteDay)
     
@@ -79,7 +79,7 @@ final class CategoryViewController: UIViewController {
             
             let editVC = NewCategoryViewController(
                 viewModel: editViewModel,
-                screenTitle: "Редактирование категории",
+                screenTitle: TranslateConstant.categoryEdit,
                 initialCategoryTitle: title
             )
             
@@ -134,11 +134,11 @@ extension CategoryViewController: UITableViewDelegate {
                    contextMenuConfigurationForRowAt indexPath: IndexPath,
                    point: CGPoint) -> UIContextMenuConfiguration? {
         return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
-            let edit = UIAction(title: "Редактировать") { [weak self] _ in
+            let edit = UIAction(title: TranslateConstant.edit) { [weak self] _ in
                 self?.viewModel.requestEditCategory(at: indexPath.row)
             }
             
-            let showAlert = UIAction(title: "Удалить",
+            let showAlert = UIAction(title: TranslateConstant.delete,
                                      attributes: .destructive) { [weak self] _ in
                 self?.confirmDeleteCategory(at: indexPath.row)
             }
@@ -148,13 +148,13 @@ extension CategoryViewController: UITableViewDelegate {
     }
     
     private func confirmDeleteCategory(at row: Int) {
-        let deleteAlert = UIAlertController(title: "Эта категория точно не нужна?", message: nil, preferredStyle: .actionSheet)
+        let deleteAlert = UIAlertController(title: TranslateConstant.categoryDeleteTrackerAlertTitle, message: nil, preferredStyle: .actionSheet)
         
-        let deleteAction = UIAlertAction(title: "Удалить", style: .destructive) { [weak self] _ in
+        let deleteAction = UIAlertAction(title: TranslateConstant.delete, style: .destructive) { [weak self] _ in
             self?.viewModel.deleteCategory(at: row)
         }
         
-        let cancelAction = UIAlertAction(title: "Отменить", style: .cancel)
+        let cancelAction = UIAlertAction(title: TranslateConstant.cancel, style: .cancel)
         deleteAlert.addAction(deleteAction)
         deleteAlert.addAction(cancelAction)
         
