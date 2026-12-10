@@ -35,6 +35,7 @@
 		57945F8C30A8A2950071F891 /* SupplementaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57945F8B30A8A27E0071F891 /* SupplementaryView.swift */; };
 		57945FD430AA122A0071F891 /* ScheduleTransformer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57945FD330AA12200071F891 /* ScheduleTransformer.swift */; };
 		57945FE030AC372F0071F891 /* CoreDataStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57945FDF30AC37250071F891 /* CoreDataStack.swift */; };
+		57B84BB530CAE8C800CC509B /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = 57B84BB330CAE8C800CC509B /* Localizable.stringsdict */; };
 		57CE4A193096168300B96C4C /* Tracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CE4A183096167E00B96C4C /* Tracker.swift */; };
 		57CE4A1B3096169100B96C4C /* TrackerCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CE4A1A3096168600B96C4C /* TrackerCategory.swift */; };
 		57CE4A1D3096169900B96C4C /* TrackerRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CE4A1C3096169600B96C4C /* TrackerRecord.swift */; };
@@ -102,6 +103,8 @@
 		57945F8B30A8A27E0071F891 /* SupplementaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplementaryView.swift; sourceTree = "<group>"; };
 		57945FD330AA12200071F891 /* ScheduleTransformer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleTransformer.swift; sourceTree = "<group>"; };
 		57945FDF30AC37250071F891 /* CoreDataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataStack.swift; sourceTree = "<group>"; };
+		57B84BB430CAE8C800CC509B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		57B84BB630CAE8DE00CC509B /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ru; path = ru.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		57CE4A183096167E00B96C4C /* Tracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tracker.swift; sourceTree = "<group>"; };
 		57CE4A1A3096168600B96C4C /* TrackerCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerCategory.swift; sourceTree = "<group>"; };
 		57CE4A1C3096169600B96C4C /* TrackerRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerRecord.swift; sourceTree = "<group>"; };
@@ -159,6 +162,7 @@
 			isa = PBXGroup;
 			children = (
 				5737631330C82E3100860201 /* Localizable.strings */,
+				57B84BB330CAE8C800CC509B /* Localizable.stringsdict */,
 			);
 			path = Resource;
 			sourceTree = "<group>";
@@ -487,6 +491,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				575CB876308F9F8A00A0F024 /* Assets.xcassets in Resources */,
+				57B84BB530CAE8C800CC509B /* Localizable.stringsdict in Resources */,
 				5737631530C82E3100860201 /* Localizable.strings in Resources */,
 				575CB878308F9F8A00A0F024 /* LaunchScreen.storyboard in Resources */,
 			);
@@ -600,6 +605,15 @@
 				5737631830C82EB800860201 /* ru */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		57B84BB330CAE8C800CC509B /* Localizable.stringsdict */ = {
+			isa = PBXVariantGroup;
+			children = (
+				57B84BB430CAE8C800CC509B /* en */,
+				57B84BB630CAE8DE00CC509B /* ru */,
+			);
+			name = Localizable.stringsdict;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

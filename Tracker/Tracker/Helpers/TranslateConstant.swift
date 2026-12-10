@@ -16,7 +16,6 @@ enum TranslateConstant {
     static let edit = NSLocalizedString("edit", comment: "")
     static let unpin = NSLocalizedString("unpin", comment: "")
     static let pin = NSLocalizedString("pin", comment: "")
-    static let dayCompletedDefault = NSLocalizedString("day_completed_default", comment: "")
     static let newTracker = NSLocalizedString("new_tracker", comment: "")
     static let editTracker = NSLocalizedString("edit_tracker", comment: "")
     static let emoji = NSLocalizedString("emoji", comment: "")
@@ -47,7 +46,4 @@ enum TranslateConstant {
     static let fridayShort = NSLocalizedString("friday_short", comment: "")
     static let saturdayShort = NSLocalizedString("saturday_short", comment: "")
     static let sundayShort = NSLocalizedString("sunday_short", comment: "")
-    static let dayPluralizeOne = NSLocalizedString("day_pluralize_one", comment: "")
-    static let dayPluralizeFew = NSLocalizedString("day_pluralize_few", comment: "")
-    static let dayPluralizeZeroAndMany = NSLocalizedString("day_pluralize_zero_and_many", comment: "")
 }

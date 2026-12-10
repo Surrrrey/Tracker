@@ -10,7 +10,7 @@ final class Formatter  {
         formatter.dateStyle = .short
         formatter.timeStyle = .none
         formatter.dateFormat = "dd.MM.yy"
-        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.locale = Locale.current
         return formatter
     }()
 }
