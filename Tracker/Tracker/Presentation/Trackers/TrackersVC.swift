@@ -116,8 +116,6 @@ final class TrackersViewController: UIViewController {
         reloadContent()
     }
     
-    //MARK: - Public Methods
-    
     //MARK: - Private Methods
     
     private func storesPerformFetch() {
@@ -478,6 +476,7 @@ extension TrackersViewController {
         setDataSource()
         registerCell()
         registerHeader()
+        trackersCollectionView.backgroundColor = .clear
         
         trackersCollectionView.allowsMultipleSelection = false
         
