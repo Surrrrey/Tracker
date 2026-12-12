@@ -49,6 +49,9 @@
 		57CE4A8F309C4D9600B96C4C /* TrackerCellHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CE4A8E309C4D8E00B96C4C /* TrackerCellHeader.swift */; };
 		57CE4A91309D941100B96C4C /* ScheduleSettingsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CE4A90309D93F400B96C4C /* ScheduleSettingsVC.swift */; };
 		57CE4A93309D9DEC00B96C4C /* SchedulePickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CE4A92309D9DCD00B96C4C /* SchedulePickerCell.swift */; };
+		57D5425A30CD960400993667 /* InlineSnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 57D5425930CD960400993667 /* InlineSnapshotTesting */; };
+		57D5425C30CD960400993667 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 57D5425B30CD960400993667 /* SnapshotTesting */; };
+		57D5425E30CD960400993667 /* SnapshotTestingCustomDump in Frameworks */ = {isa = PBXBuildFile; productRef = 57D5425D30CD960400993667 /* SnapshotTestingCustomDump */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +63,13 @@
 			remoteInfo = Tracker;
 		};
 		575CB83E308E5FF400A0F024 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 575CB812308E5FF200A0F024 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 575CB819308E5FF200A0F024;
+			remoteInfo = Tracker;
+		};
+		57D5425330CD95D000993667 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 575CB812308E5FF200A0F024 /* Project object */;
 			proxyType = 1;
@@ -118,6 +128,7 @@
 		57CE4A8E309C4D8E00B96C4C /* TrackerCellHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerCellHeader.swift; sourceTree = "<group>"; };
 		57CE4A90309D93F400B96C4C /* ScheduleSettingsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleSettingsVC.swift; sourceTree = "<group>"; };
 		57CE4A92309D9DCD00B96C4C /* SchedulePickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulePickerCell.swift; sourceTree = "<group>"; };
+		57D5424F30CD95D000993667 /* TrackerScreenshotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerScreenshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -129,6 +140,11 @@
 		575CB840308E5FF400A0F024 /* TrackerUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = TrackerUITests;
+			sourceTree = "<group>";
+		};
+		57D5425030CD95D000993667 /* TrackerScreenshotTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TrackerScreenshotTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -155,6 +171,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		57D5424C30CD95D000993667 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57D5425E30CD960400993667 /* SnapshotTestingCustomDump in Frameworks */,
+				57D5425A30CD960400993667 /* InlineSnapshotTesting in Frameworks */,
+				57D5425C30CD960400993667 /* SnapshotTesting in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -171,6 +197,7 @@
 			isa = PBXGroup;
 			children = (
 				575CB874308F9F8A00A0F024 /* Tracker */,
+				57D5425030CD95D000993667 /* TrackerScreenshotTests */,
 				575CB836308E5FF400A0F024 /* TrackerTests */,
 				575CB840308E5FF400A0F024 /* TrackerUITests */,
 				575CB81B308E5FF200A0F024 /* Products */,
@@ -183,6 +210,7 @@
 				575CB81A308E5FF200A0F024 /* Tracker.app */,
 				575CB833308E5FF400A0F024 /* TrackerTests.xctest */,
 				575CB83D308E5FF400A0F024 /* TrackerUITests.xctest */,
+				57D5424F30CD95D000993667 /* TrackerScreenshotTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -440,6 +468,32 @@
 			productReference = 575CB83D308E5FF400A0F024 /* TrackerUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		57D5424E30CD95D000993667 /* TrackerScreenshotTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 57D5425730CD95D000993667 /* Build configuration list for PBXNativeTarget "TrackerScreenshotTests" */;
+			buildPhases = (
+				57D5424B30CD95D000993667 /* Sources */,
+				57D5424C30CD95D000993667 /* Frameworks */,
+				57D5424D30CD95D000993667 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				57D5425430CD95D000993667 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				57D5425030CD95D000993667 /* TrackerScreenshotTests */,
+			);
+			name = TrackerScreenshotTests;
+			packageProductDependencies = (
+				57D5425930CD960400993667 /* InlineSnapshotTesting */,
+				57D5425B30CD960400993667 /* SnapshotTesting */,
+				57D5425D30CD960400993667 /* SnapshotTestingCustomDump */,
+			);
+			productName = TrackerScreenshotTests;
+			productReference = 57D5424F30CD95D000993667 /* TrackerScreenshotTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -461,6 +515,10 @@
 						CreatedOnToolsVersion = 26.6;
 						TestTargetID = 575CB819308E5FF200A0F024;
 					};
+					57D5424E30CD95D000993667 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 575CB819308E5FF200A0F024;
+					};
 				};
 			};
 			buildConfigurationList = 575CB815308E5FF200A0F024 /* Build configuration list for PBXProject "Tracker" */;
@@ -473,6 +531,9 @@
 			);
 			mainGroup = 575CB811308E5FF200A0F024;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				57D5425830CD960400993667 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 575CB81B308E5FF200A0F024 /* Products */;
 			projectDirPath = "";
@@ -481,6 +542,7 @@
 				575CB819308E5FF200A0F024 /* Tracker */,
 				575CB832308E5FF400A0F024 /* TrackerTests */,
 				575CB83C308E5FF400A0F024 /* TrackerUITests */,
+				57D5424E30CD95D000993667 /* TrackerScreenshotTests */,
 			);
 		};
 /* End PBXProject section */
@@ -505,6 +567,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		575CB83B308E5FF400A0F024 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		57D5424D30CD95D000993667 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -573,6 +642,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		57D5424B30CD95D000993667 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -585,6 +661,11 @@
 			isa = PBXTargetDependency;
 			target = 575CB819308E5FF200A0F024 /* Tracker */;
 			targetProxy = 575CB83E308E5FF400A0F024 /* PBXContainerItemProxy */;
+		};
+		57D5425430CD95D000993667 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 575CB819308E5FF200A0F024 /* Tracker */;
+			targetProxy = 57D5425330CD95D000993667 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -914,6 +995,48 @@
 			};
 			name = Release;
 		};
+		57D5425530CD95D000993667 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = B3KJW4826K;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.github.surrrrey.TrackerScreenshotTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tracker";
+			};
+			name = Debug;
+		};
+		57D5425630CD95D000993667 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = B3KJW4826K;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.github.surrrrey.TrackerScreenshotTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tracker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tracker";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -953,7 +1076,45 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		57D5425730CD95D000993667 /* Build configuration list for PBXNativeTarget "TrackerScreenshotTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				57D5425530CD95D000993667 /* Debug */,
+				57D5425630CD95D000993667 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		57D5425830CD960400993667 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.19.7;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		57D5425930CD960400993667 /* InlineSnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 57D5425830CD960400993667 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = InlineSnapshotTesting;
+		};
+		57D5425B30CD960400993667 /* SnapshotTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 57D5425830CD960400993667 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTesting;
+		};
+		57D5425D30CD960400993667 /* SnapshotTestingCustomDump */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 57D5425830CD960400993667 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
+			productName = SnapshotTestingCustomDump;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		575CB872308F9F8A00A0F024 /* TrackerCoreData.xcdatamodeld */ = {
