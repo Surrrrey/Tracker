@@ -52,6 +52,10 @@
 		57D5425A30CD960400993667 /* InlineSnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 57D5425930CD960400993667 /* InlineSnapshotTesting */; };
 		57D5425C30CD960400993667 /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 57D5425B30CD960400993667 /* SnapshotTesting */; };
 		57D5425E30CD960400993667 /* SnapshotTestingCustomDump in Frameworks */ = {isa = PBXBuildFile; productRef = 57D5425D30CD960400993667 /* SnapshotTestingCustomDump */; };
+		57D5428730CEBEDA00993667 /* AppMetricaAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 57D5428630CEBEDA00993667 /* AppMetricaAnalytics */; };
+		57D5428930CEBEDA00993667 /* AppMetricaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 57D5428830CEBEDA00993667 /* AppMetricaCore */; };
+		57D5428B30CEBEDA00993667 /* AppMetricaCrashes in Frameworks */ = {isa = PBXBuildFile; productRef = 57D5428A30CEBEDA00993667 /* AppMetricaCrashes */; };
+		57D5429230CEBFE600993667 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D5429130CEBFE000993667 /* AnalyticsService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -129,6 +133,7 @@
 		57CE4A90309D93F400B96C4C /* ScheduleSettingsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleSettingsVC.swift; sourceTree = "<group>"; };
 		57CE4A92309D9DCD00B96C4C /* SchedulePickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulePickerCell.swift; sourceTree = "<group>"; };
 		57D5424F30CD95D000993667 /* TrackerScreenshotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrackerScreenshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		57D5429130CEBFE000993667 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -154,6 +159,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				57D5428B30CEBEDA00993667 /* AppMetricaCrashes in Frameworks */,
+				57D5428730CEBEDA00993667 /* AppMetricaAnalytics in Frameworks */,
+				57D5428930CEBEDA00993667 /* AppMetricaCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -342,6 +350,7 @@
 		57CE4A28309618B800B96C4C /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				57D5429030CEBFCE00993667 /* Analytics */,
 				57CE4A293096193100B96C4C /* Schedule */,
 				57CE4A173096167200B96C4C /* Trackers */,
 			);
@@ -400,6 +409,14 @@
 			path = TrackersCollectionViewCell;
 			sourceTree = "<group>";
 		};
+		57D5429030CEBFCE00993667 /* Analytics */ = {
+			isa = PBXGroup;
+			children = (
+				57D5429130CEBFE000993667 /* AnalyticsService.swift */,
+			);
+			path = Analytics;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -417,6 +434,9 @@
 			);
 			name = Tracker;
 			packageProductDependencies = (
+				57D5428630CEBEDA00993667 /* AppMetricaAnalytics */,
+				57D5428830CEBEDA00993667 /* AppMetricaCore */,
+				57D5428A30CEBEDA00993667 /* AppMetricaCrashes */,
 			);
 			productName = Tracker;
 			productReference = 575CB81A308E5FF200A0F024 /* Tracker.app */;
@@ -533,6 +553,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				57D5425830CD960400993667 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
+				57D5428530CEBEDA00993667 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 575CB81B308E5FF200A0F024 /* Products */;
@@ -601,6 +622,7 @@
 				57CE4A2B3096194900B96C4C /* Schedule.swift in Sources */,
 				57447E1730B37D960016E452 /* UIColorTransformer.swift in Sources */,
 				57CE4A1B3096169100B96C4C /* TrackerCategory.swift in Sources */,
+				57D5429230CEBFE600993667 /* AnalyticsService.swift in Sources */,
 				575CB87C308F9F8A00A0F024 /* TrackerCoreData.xcdatamodeld in Sources */,
 				57CE4A4A309781C000B96C4C /* TextFieldCell.swift in Sources */,
 				57CE4A463097693700B96C4C /* CreatedNewTrackerVC.swift in Sources */,
@@ -1096,6 +1118,16 @@
 				minimumVersion = 1.19.7;
 			};
 		};
+		57D5428530CEBEDA00993667 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/appmetrica/appmetrica-sdk-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.1.0;
+			};
+			traits = (
+			);
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1113,6 +1145,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 57D5425830CD960400993667 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
 			productName = SnapshotTestingCustomDump;
+		};
+		57D5428630CEBEDA00993667 /* AppMetricaAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 57D5428530CEBEDA00993667 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */;
+			productName = AppMetricaAnalytics;
+		};
+		57D5428830CEBEDA00993667 /* AppMetricaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 57D5428530CEBEDA00993667 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */;
+			productName = AppMetricaCore;
+		};
+		57D5428A30CEBEDA00993667 /* AppMetricaCrashes */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 57D5428530CEBEDA00993667 /* XCRemoteSwiftPackageReference "appmetrica-sdk-ios" */;
+			productName = AppMetricaCrashes;
 		};
 /* End XCSwiftPackageProductDependency section */
 

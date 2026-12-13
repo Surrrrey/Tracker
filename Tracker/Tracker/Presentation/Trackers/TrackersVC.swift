@@ -97,6 +97,8 @@ final class TrackersViewController: UIViewController {
     private let categoryStore = TrackerCategoryStore()
     private let recordStore = TrackerRecordStore()
     
+    private let analytics = AnalyticsService.shared
+    
     //MARK: - Lifecycle
     
     override func viewDidLoad() {
@@ -133,12 +135,15 @@ final class TrackersViewController: UIViewController {
             do {
                 for tracker in category.trackers {
                     try self.trackerStore.addNewTracker(tracker)
+                    analytics.report(event: "Tracker_created", params: [ : ])
                 }
                 try self.categoryStore.addTrackers(category.trackers, toCategoryTitle: category.category)
             } catch {
                 print("Save failed:", error)
+                analytics.report(event: "Failed_tracker_created", params: [ "Error" : error.localizedDescription])
             }
         }
+        analytics.report(event: "Create_new_tracker_button_did_tap", params: [ : ])
         
         ViewControllerSwitcher.shared.presentNavigationController(from: self, createdNewTrackerVC)
     }
@@ -196,8 +201,11 @@ final class TrackersViewController: UIViewController {
             Calendar.current.isDate($0.date, inSameDayAs: currentDay)
         }) {
             try? recordStore.deleteTrackerRecord(completedTrackers[index])
+            analytics.report(event: "Tracker_uncompleted", params: [ : ])
+
         } else {
             try? recordStore.addNewTrackerRecord(TrackerRecord(trackerId: tracker.id, date: currentDay))
+            analytics.report(event: "Tracker_completed", params: [ : ])
         }
         trackersCollectionView.reloadData()
     }
@@ -208,6 +216,7 @@ final class TrackersViewController: UIViewController {
     
     @objc private func datePickerValueChanged(_ sender: UIDatePicker) {
         currentDay = Calendar.current.startOfDay(for: sender.date)
+        analytics.report(event: "Date_picker_changed", params: [ : ])
     }
     
     @objc private func searchTextChanged() {
@@ -217,8 +226,10 @@ final class TrackersViewController: UIViewController {
     private func togglePin(for tracker: Tracker) {
         do {
             try trackerStore.updateTracker(tracker.withIsPinned(!tracker.isPinned))
+            analytics.report(event: "Tracker_pin_toggle", params: [ "tracker_isPinned" : tracker.isPinned])
         } catch {
             print("Pin toggle failed:", error)
+            analytics.report(event: "Failed_tracker_pin_toggle", params: [ "Error" : error.localizedDescription])
         }
     }
     
@@ -239,6 +250,7 @@ final class TrackersViewController: UIViewController {
 
     private func deleteTracker(_ tracker: Tracker) {
         try? trackerStore.deleteTracker(tracker)
+        analytics.report(event: "Tracker_deleted", params: [ : ])
     }
     
     private func presentEditTracker(for tracker: Tracker) {
@@ -262,9 +274,12 @@ final class TrackersViewController: UIViewController {
                    let oldTitle = categoryTitle,
                    oldTitle != newTitle {
                     try self.categoryStore.moveTracker(id: updated.id, toCategoryTitle: newTitle)
+                    
+                    analytics.report(event: "Tracker_edited", params: [ : ])
                 }
             } catch {
                 print("Update failed:", error)
+                analytics.report(event: "Tracker_update_failed", params: [ "error" : error.localizedDescription ])
             }
         }
 
@@ -330,6 +345,7 @@ extension TrackersViewController: UICollectionViewDataSource {
     
     guard let view else {
         print("Failed to supply a supplementary view")
+        analytics.report(event: "TrackerVC_failed_to_supply_a_supplementary_view", params: [ : ])
         return UICollectionReusableView()}
     
         view.titleLabel.text = sections[indexPath.section].categoryTitle
