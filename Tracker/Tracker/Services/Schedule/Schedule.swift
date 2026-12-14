@@ -29,25 +29,25 @@ enum Weekday: Int, CaseIterable, Codable {
     
     var displayName: String {
         switch self {
-        case .monday: return "Понедельник"
-        case .tuesday: return "Вторник"
-        case .wednesday: return "Среда"
-        case .thursday: return "Четверг"
-        case .friday: return "Пятница"
-        case .saturday: return "Суббота"
-        case .sunday: return "Воскресенье"
+        case .monday: return TranslateConstant.monday
+        case .tuesday: return TranslateConstant.tuesday
+        case .wednesday: return TranslateConstant.wednesday
+        case .thursday: return TranslateConstant.thursday
+        case .friday: return TranslateConstant.friday
+        case .saturday: return TranslateConstant.saturday
+        case .sunday: return TranslateConstant.sunday
         }
     }
     
     var displayShortName: String {
         switch self {
-        case .monday: return "Пн"
-        case .tuesday: return "Вт"
-        case .wednesday: return "Ср"
-        case .thursday: return "Чт"
-        case .friday: return "Пт"
-        case .saturday: return "Сб"
-        case .sunday: return "Вс"
+        case .monday: return TranslateConstant.mondayShort
+        case .tuesday: return TranslateConstant.tuesdayShort
+        case .wednesday: return TranslateConstant.wednesdayShort
+        case .thursday: return TranslateConstant.thursdayShort
+        case .friday: return TranslateConstant.fridayShort
+        case .saturday: return TranslateConstant.saturdayShort
+        case .sunday: return TranslateConstant.sundayShort
         }
     }
 }

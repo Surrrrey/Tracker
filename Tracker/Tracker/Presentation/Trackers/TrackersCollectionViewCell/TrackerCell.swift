@@ -148,7 +148,7 @@ extension TrackerCell {
     }
     
     private func configDayCompletedLabel() {
-        dayCompletedLabel.text = "0 дней" //TODO: - Реализовать подсчёт дней
+        dayCompletedLabel.text = completedDays.daysPluralized
         dayCompletedLabel.font = dayCompletedFont
         dayCompletedLabel.textColor = dayCompletedTextColor
         

@@ -29,14 +29,14 @@ final class TabBarController: UITabBarController {
         let navC = UINavigationController(rootViewController: trackersVC)
         let statisticVC = StatisticViewController()
         
-        navC.tabBarItem = UITabBarItem(title: "Трекеры",
-                                             image: trackersImage?.withTintColor(.ypGray).withRenderingMode(.alwaysOriginal),
-                                             selectedImage: trackersImage)
+        navC.tabBarItem = UITabBarItem(title: TranslateConstant.trackers,
+                                       image: trackersImage?.withTintColor(.ypGray).withRenderingMode(.alwaysOriginal),
+                                       selectedImage: trackersImage)
         
-        statisticVC.tabBarItem = UITabBarItem(title: "Статистика",
+        statisticVC.tabBarItem = UITabBarItem(title: TranslateConstant.statistic,
                                               image: statisticImage?.withTintColor(.ypGray).withRenderingMode(.alwaysOriginal),
                                               selectedImage: statisticImage)
-
+        
         self.viewControllers = [navC, statisticVC]
     }
 }

@@ -1,6 +1,6 @@
 import UIKit
 
-final class TrackerCellHeader: UICollectionReusableView { //TODO: - Реализация показа названия выбранной категории как хеддера. Должно быть сделано после реализации создания категорий
+final class TrackerCellHeader: UICollectionReusableView {
     
     let titleLabel = UILabel()
     private let titleFont = UIFont.systemFont(ofSize: 19, weight: .bold)

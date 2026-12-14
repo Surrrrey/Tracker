@@ -4,7 +4,7 @@ final class ScheduleSettingsViewController: UIViewController {
     
     //MARK: - Layout Properties
     
-    private let mainTitleText = "Расписание"
+    private let mainTitleText = TranslateConstant.schedule
     
     private let backgroundColor = UIColor(resource: .whiteDay)
     
@@ -14,6 +14,7 @@ final class ScheduleSettingsViewController: UIViewController {
     private let cornerRadius = 16.0
     
     private let completeButton = UIButton()
+    private let completeButtonText = TranslateConstant.done
     private let completeButtonHeight = 60.0
     private let completeButtonBackgroundColor = UIColor(resource: .blackDay)
     private let completeButtonTintColor = UIColor(resource: .whiteDay)
@@ -129,7 +130,7 @@ extension ScheduleSettingsViewController {
     }
     
     private func configButton() {
-        completeButton.setTitle("Готово", for: .normal)
+        completeButton.setTitle(completeButtonText, for: .normal)
         completeButton.setTitleColor(completeButtonTintColor, for: .normal)
         completeButton.backgroundColor = completeButtonBackgroundColor
         completeButton.layer.cornerRadius = cornerRadius
