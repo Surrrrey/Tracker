@@ -46,4 +46,15 @@ enum TranslateConstant {
     static let fridayShort = NSLocalizedString("friday_short", comment: "")
     static let saturdayShort = NSLocalizedString("saturday_short", comment: "")
     static let sundayShort = NSLocalizedString("sunday_short", comment: "")
+    static let statisticEmpty = NSLocalizedString("statistic_empty", comment: "")
+    static let bestPeriod = NSLocalizedString("best_period", comment: "")
+    static let perfectDays = NSLocalizedString("Perfect days", comment: "")
+    static let completedTrackers = NSLocalizedString("Trackers completed", comment: "")
+    static let average = NSLocalizedString("Average value", comment: "")
+    static let filterAll = NSLocalizedString("filter_all", comment: "")
+    static let filterToday = NSLocalizedString("filter_today", comment: "")
+    static let filterCompleted = NSLocalizedString("filter_completed", comment: "")
+    static let filterIncomplete = NSLocalizedString("filter_incomplete", comment: "")
+    static let filters = NSLocalizedString("filters", comment: "")
+
 }
